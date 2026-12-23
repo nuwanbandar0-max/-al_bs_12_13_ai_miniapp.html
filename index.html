@@ -384,7 +384,7 @@ function syncApi(){ const k=localStorage.getItem('gemini_key'); const b=document
 async function callGeminiText(prompt){
   const key = (localStorage.getItem('gemini_key')||'').trim();
   if (!key) throw new Error('API Key set කරලා නැහැ (උඩ API Key button එකෙන් දාන්න).');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
     method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
   });
