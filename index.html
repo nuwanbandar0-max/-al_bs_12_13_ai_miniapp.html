@@ -3,136 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A/L BS // NEON DECK (12 & 13)</title>
+  <title>B3 // A/L Business Studies (12 & 13)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05050a;
-      --panel: #0c0f1d;
-      --panel-2: #14192f;
-      --cyan: #00f5d4;
+      --bg: #06070d;
+      --card: #0e1220;
+      --card2: #161c31;
+      --cyan: #00f0ff;
       --pink: #ff2a85;
-      --amber: #ffd166;
-      --green: #06d6a0;
-      --red: #ef476f;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(0, 245, 212, 0.25);
+      --gold: #ffd166;
+      --ok: #06d6a0;
+      --err: #ef476f;
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --line: rgba(0, 240, 255, 0.24);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Noto Sans Sinhala', sans-serif;
       background:
-        radial-gradient(circle at 10% 0%, rgba(255, 42, 133, 0.16), transparent 35%),
-        radial-gradient(circle at 90% 100%, rgba(0, 245, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 12% 8%, rgba(255, 42, 133, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 92%, rgba(0, 240, 255, 0.14), transparent 36%),
         var(--bg);
-      color: var(--text);
-      padding-bottom: 86px;
+      color: var(--txt);
+      padding-bottom: 84px;
       min-height: 100vh;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(5, 5, 10, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--cyan);
-      padding: 12px 14px;
-      box-shadow: 0 0 20px rgba(0, 245, 212, 0.18);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(6, 7, 13, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cyan); padding: 12px 14px;
     }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    h1 { font-size: 1.05rem; font-weight: 800; color: var(--cyan); letter-spacing: 0.4px; }
-    h1 b { color: var(--pink); }
-    .sub { font-size: 0.72rem; color: var(--muted); }
-    .actions { display: flex; gap: 6px; align-items: center; }
-    .tag {
-      font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;
-      border: 1px solid var(--line); background: rgba(0, 245, 212, 0.08); color: var(--cyan);
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 1.04rem; font-weight: 800; color: var(--cyan); }
+    h1 span { color: var(--pink); }
+    .sub { font-size: 0.72rem; color: var(--mut); }
+    .pill {
+      font-size: 0.72rem; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(0, 240, 255, 0.08); color: var(--cyan);
     }
     .btn {
-      border: 1px solid var(--cyan); background: rgba(0, 245, 212, 0.14); color: var(--cyan);
-      padding: 7px 12px; border-radius: 8px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan);
+      padding: 8px 12px; border-radius: 8px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-pink { border-color: var(--pink); background: rgba(255, 42, 133, 0.16); color: #ff9bc4; }
-    .btn-solid { background: var(--cyan); color: #041014; }
+    .btn-solid { background: var(--cyan); color: #041016; }
+    .btn-pink { border-color: var(--pink); background: rgba(255, 42, 133, 0.16); color: #ffa6cb; }
     .btn-sm { padding: 5px 9px; font-size: 0.74rem; }
 
-    main { max-width: 920px; margin: 0 auto; padding: 12px; }
+    main { max-width: 940px; margin: 0 auto; padding: 12px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
     .chip {
-      border: 1px solid var(--line); background: var(--panel); color: var(--text);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); background: var(--card); color: var(--txt);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
-    .chip.active { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 0 12px rgba(255, 42, 133, 0.45); }
+    .chip.active { background: var(--pink); border-color: var(--pink); color: #fff; }
 
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--line); background: var(--panel); color: var(--text);
+      border: 1px solid var(--line); background: var(--card); color: var(--txt);
       font-family: inherit; font-size: 0.88rem; outline: none;
     }
     input:focus, select:focus { border-color: var(--cyan); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .tile {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer;
     }
-    .tile.active { border-color: var(--pink); background: var(--panel-2); box-shadow: 0 0 14px rgba(255, 42, 133, 0.25); }
-    .tile .k { font-size: 0.68rem; color: var(--amber); font-weight: 700; }
-    .tile .t { font-size: 0.86rem; font-weight: 700; margin-top: 3px; }
+    .tile.active { border-color: var(--pink); background: var(--card2); box-shadow: 0 0 14px rgba(255, 42, 133, 0.22); }
+    .tile .k { font-size: 0.68rem; color: var(--gold); font-weight: 700; }
+    .tile .t { font-size: 0.85rem; font-weight: 700; margin-top: 3px; }
 
     .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .card-title { font-size: 0.98rem; font-weight: 800; color: var(--cyan); }
-
-    .flash {
-      background: linear-gradient(145deg, #12172c, #0a0d1a);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer;
+    .note-item {
+      background: var(--card2); border-left: 3px solid var(--cyan); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;
     }
-    .flash-lbl { font-size: 0.72rem; color: var(--amber); font-weight: 700; margin-bottom: 4px; }
-    .flash-body { font-size: 0.9rem; white-space: pre-line; }
-
-    .mcq { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px; margin-bottom: 9px; }
+    .mcq { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 11px; margin-bottom: 10px; }
     .opt {
       width: 100%; text-align: left; padding: 8px 10px; margin-top: 6px; border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25); background: var(--panel); color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.24); background: var(--card); color: var(--txt);
       font-family: inherit; font-size: 0.84rem; cursor: pointer;
     }
-    .opt.ok { border-color: var(--green); background: rgba(6, 214, 160, 0.18); color: #b9ffea; }
-    .opt.no { border-color: var(--red); background: rgba(239, 71, 111, 0.18); color: #ffc2d1; }
-    .exp { margin-top: 7px; font-size: 0.8rem; color: var(--amber); display: none; }
+    .opt.ok { border-color: var(--ok); background: rgba(6, 214, 160, 0.18); color: #b9ffea; }
+    .opt.no { border-color: var(--err); background: rgba(239, 71, 111, 0.18); color: #ffc2d1; }
+    .exp { margin-top: 7px; font-size: 0.8rem; color: var(--gold); display: none; }
 
-    .chat { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .bubble { padding: 9px 12px; border-radius: 10px; font-size: 0.86rem; white-space: pre-line; max-width: 92%; }
-    .bubble.u { align-self: flex-end; background: rgba(255, 42, 133, 0.22); border: 1px solid var(--pink); }
-    .bubble.a { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--line); }
+    .chat { max-height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .msg { padding: 9px 12px; border-radius: 10px; font-size: 0.86rem; white-space: pre-line; max-width: 92%; }
+    .msg.u { align-self: flex-end; background: rgba(255, 42, 133, 0.22); border: 1px solid var(--pink); }
+    .msg.a { align-self: flex-start; background: var(--card2); border: 1px solid var(--line); }
+    .msg.e { align-self: flex-start; background: rgba(239, 71, 111, 0.18); border: 1px solid var(--err); color: #ffd6e0; }
+
+    iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; background: #000; }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--cyan); border-radius: 12px; padding: 14px; width: 100%; max-width: 430px; }
 
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      display: flex; background: rgba(5, 5, 10, 0.96); border-top: 1px solid var(--cyan);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      display: flex; background: rgba(6, 7, 13, 0.96); border-top: 1px solid var(--cyan);
       padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
     }
     .nav-btn {
-      flex: 1; background: none; border: none; color: var(--muted);
+      flex: 1; background: none; border: none; color: var(--mut);
       font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .nav-btn.active { color: var(--cyan); }
 
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; }
-    .modal.open { display: flex; }
-    .modal-card { background: var(--panel); border: 1px solid var(--cyan); border-radius: 12px; padding: 14px; width: 100%; max-width: 420px; }
-
     .toast {
       position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--pink); color: #fff; font-weight: 800; font-size: 0.8rem;
+      background: var(--cyan); color: #041016; font-weight: 800; font-size: 0.8rem;
       padding: 7px 14px; border-radius: 999px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 120;
     }
     .toast.show { opacity: 1; }
@@ -140,67 +133,87 @@
 </head>
 <body>
 <header>
-  <div class="top">
+  <div class="row">
     <div>
-      <h1>⚡ A/L BS <b>NEON DECK</b></h1>
-      <div class="sub" id="userSub">Grades 12 & 13 • 18 Lessons • Flashcards + MCQs + AI</div>
+      <h1>B3 // A/L BS <span>12 & 13</span></h1>
+      <div class="sub" id="subHdr">18 Lessons • 72 MCQs • Notes + Video + Gemini AI</div>
     </div>
-    <div class="actions">
-      <span class="tag mono" id="xpTag">XP: 0</span>
+    <div class="row" style="gap:6px;">
+      <span class="pill mono" id="scorePill">PTS: 0</span>
       <button class="btn btn-pink btn-sm" onclick="openApi()">API Key</button>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- LESSONS -->
   <section id="v-lessons" class="view active">
-    <div class="bar">
+    <div class="chips">
       <button class="chip active" onclick="setGrade('all', this)">සියල්ල (18)</button>
       <button class="chip" onclick="setGrade('12', this)">12 ශ්‍රේණිය (9)</button>
       <button class="chip" onclick="setGrade('13', this)">13 ශ්‍රේණිය (9)</button>
     </div>
-    <input id="qInput" placeholder="පාඩමක් සොයන්න..." oninput="renderGrid()" style="margin-bottom:10px;" />
+    <input id="qInp" placeholder="පාඩමක් සොයන්න..." oninput="renderGrid()" style="margin-bottom:10px;" />
     <div class="grid" id="grid"></div>
-    <div class="card" id="panel"></div>
+    <div class="card" id="detail"></div>
   </section>
 
-  <section id="v-ai" class="view">
+  <!-- DRILL -->
+  <section id="v-drill" class="view">
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">🤖 AI Study Coach</span>
-        <span class="tag mono" id="apiTag">OFFLINE</span>
+      <div class="row" style="margin-bottom:10px;">
+        <div>
+          <div style="font-weight:800;color:var(--cyan);">🎯 No-Repeat MCQ Bank (72+)</div>
+          <div class="sub mono" id="drillLeft">Queue ready</div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-sm btn-pink" id="aiGenBtn" onclick="aiAddDrillMcq()">+ AI MCQ</button>
+          <button class="btn btn-sm btn-solid" onclick="nextDrill()">Next</button>
+        </div>
       </div>
-      <div class="bar">
-        <button class="chip" onclick="ask('POLC කාර්යයන් 4 කෙටියෙන්')">POLC</button>
-        <button class="chip" onclick="ask('තනි පුද්ගල vs සමාගම් වෙනස්කම්')">Org Types</button>
-        <button class="chip" onclick="ask('4Ps MCQ එකක් හදා පැහැදිලි කරන්න')">4Ps MCQ</button>
-      </div>
-      <div class="chat" id="chat">
-        <div class="bubble a">ආයුබෝවන්! ඕනෑම A/L Business Studies පාඩමක්, past paper tip එකක් හෝ short note එකක් අහන්න.</div>
-      </div>
-      <div class="bar" style="margin:0;">
-        <input id="aiInp" placeholder="ප්‍රශ්නයක් ලියන්න..." style="flex:1;" onkeydown="if(event.key==='Enter')sendAi()" />
-        <button class="btn btn-solid" onclick="sendAi()">Send</button>
-      </div>
+      <div id="drillCard"></div>
     </div>
   </section>
 
-  <section id="v-quiz" class="view">
+  <!-- VIDEOS -->
+  <section id="v-video" class="view">
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">🎯 Quick Exam Drill</span>
-        <button class="btn btn-sm" onclick="nextDrill()">New Question</button>
+      <div style="font-weight:800;color:var(--cyan);margin-bottom:6px;">🎬 Telegram & YouTube Video Hub</div>
+      <div class="sub" style="margin-bottom:10px;">Telegram channel/video link (`https://t.me/...`) හෝ YouTube link එකක් paste කරන්න.</div>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="vidUrl" placeholder="https://t.me/channel/123 හෝ https://youtu.be/..." style="flex:1;" />
+        <button class="btn btn-solid" onclick="openOrEmbedVideo()">Open / Save</button>
       </div>
-      <div id="drillBox"></div>
+      <div id="vidPlayerWrap"></div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="v-ai" class="view">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <span style="font-weight:800;color:var(--cyan);">🤖 Gemini AI Tutor</span>
+        <span class="pill mono" id="apiBadge">NO KEY</span>
+      </div>
+      <div class="chat" id="chat">
+        <div class="msg a">API Key එක save කරලා ඕනෑම Business Studies ප්‍රශ්නයක් අහන්න. Error එකක් ආවොත් මෙතනම පෙන්වයි.</div>
+      </div>
+      <div class="row">
+        <input id="aiInp" placeholder="ප්‍රශ්නයක් ලියන්න..." style="flex:1;" onkeydown="if(event.key==='Enter')sendAi()" />
+        <button class="btn btn-solid" id="sendBtn" onclick="sendAi()">Send</button>
+      </div>
     </div>
   </section>
 </main>
 
 <div class="modal" id="apiModal" onclick="if(event.target===this)closeApi()">
-  <div class="modal-card">
-    <div class="card-head"><span class="card-title">Gemini API Key</span><button class="btn btn-pink btn-sm" onclick="closeApi()">✕</button></div>
-    <input type="password" id="apiKey" placeholder="AIzaSy..." style="margin-bottom:8px;" />
-    <div class="bar" style="margin:0;">
+  <div class="modal-box">
+    <div class="row" style="margin-bottom:8px;">
+      <strong style="color:var(--cyan);">Gemini API Key</strong>
+      <button class="btn btn-pink btn-sm" onclick="closeApi()">✕</button>
+    </div>
+    <input type="password" id="apiInp" placeholder="AIzaSy..." style="margin-bottom:8px;" />
+    <div class="row">
       <button class="btn btn-solid" style="flex:1;" onclick="saveApi()">Save</button>
       <button class="btn btn-pink" onclick="clearApi()">Clear</button>
     </div>
@@ -208,147 +221,230 @@
 </div>
 
 <nav>
-  <button class="nav-btn active" onclick="go('lessons', this)"><span>📘</span><span>Lessons</span></button>
-  <button class="nav-btn" onclick="go('ai', this)"><span>🤖</span><span>AI Coach</span></button>
-  <button class="nav-btn" onclick="go('quiz', this)"><span>🎯</span><span>Drill</span></button>
+  <button class="nav-btn active" onclick="go('lessons', this)"><span>📘</span><span>Notes & MCQ</span></button>
+  <button class="nav-btn" onclick="go('drill', this)"><span>🎯</span><span>Drill</span></button>
+  <button class="nav-btn" onclick="go('video', this)"><span>🎬</span><span>Video</span></button>
+  <button class="nav-btn" onclick="go('ai', this)"><span>🤖</span><span>AI</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) { tg.ready(); tg.expand(); const u = tg.initDataUnsafe?.user; if (u?.first_name) document.getElementById('userSub').textContent = `Hi ${u.first_name} • 18 Lessons • Flashcards & MCQs`; }
+if (tg) {
+  tg.ready(); tg.expand();
+  const u = tg.initDataUnsafe?.user;
+  if (u?.first_name) document.getElementById('subHdr').textContent = `${u.first_name} • 18 Lessons • 72 MCQs • B3`;
+}
 
-const TOPICS = [
-  ["12", "01", "ව්‍යාපාරයේ ස්වභාවය", "Needs vs Wants, ආර්ථික අංශ (ප්‍රාථමික/ද්විතීයික/තෘතීයික), ලාභය උපරිම කිරීම.", "ව්‍යාපාරයක ප්‍රධාන ආර්ථික අරමුණ?", ["ලාභය උපරිම කිරීම", "බදු ගෙවීම", "නිවාඩු දීම", "ප්‍රචාරණය"], 0],
-  ["12", "02", "ව්‍යාපාර පරිසරය", "අභ්‍යන්තර, කාර්ය (පාරිභෝගික/තරඟකරුවන්), සාර්ව (PESTEL) සහ SWOT.", "PESTEL අයත් වන්නේ කුමන පරිසරයටද?", ["අභ්‍යන්තර", "සාර්ව", "කාර්ය", "පෞද්ගලික"], 1],
-  ["12", "03", "ව්‍යාපාර සංවිධාන ආකෘති", "තනි පුද්ගල, හවුල් (1890, max 20), සමාගම් (2007 අංක 7, සීමිත වගකීම).", "හවුල් ව්‍යාපාරයක උපරිම සාමාජිකයන්?", ["10", "20", "50", "100"], 1],
-  ["12", "04", "සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර", "SME රැකියා හා ප්‍රාදේශීය සංවර්ධනය; ප්‍රාග්ධන හා තාක්ෂණ අභියෝග.", "SME වලට ඇති ප්‍රධාන අභියෝගයක්?", ["මූල්‍ය ප්‍රවේශය", "අධික ලාභය", "ඒකාධිකාරය", "ප්‍රචාරණය"], 0],
-  ["12", "05", "සමාජ වගකීම හා ආචාර ධර්ම", "CSR, පාර්ශවකරුවන්, හරිත අලෙවිකරණය හා ව්‍යාපාර ආචාර ධර්ම.", "CSR යන්නෙන් අදහස් වන්නේ?", ["ආයතනික සමාජ වගකීම", "කොටස් විකිණීම", "බදු ගණනය", "තොග පාලනය"], 0],
-  ["12", "06", "කළමනාකරණය හැඳින්වීම", "මට්ටම් (ඉහළ/මධ්‍යම/පහළ), කුසලතා, සඵලතාව vs කාර්යක්ෂමතාව.", "‘නිවැරදි දේ කිරීම’ යනු?", ["කාර්යක්ෂමතාව", "සඵලතාව", "පාලනය", "සැලසුම්"], 1],
-  ["12", "07", "සැලසුම්කරණය", "SMART ඉලක්ක, උපායමාර්ගික / උපක්‍රමික / මෙහෙයුම් සැලසුම්.", "SMART හි 'M' යන්න?", ["Measurable", "Manual", "Modern", "Minor"], 0],
-  ["12", "08", "සංවිධානය කිරීම", "Span of Control, Unity of Command, අධිකාරිය පැවරුවත් Accountability නොපැවරේ.", "පැවරිය නොහැක්කේ කුමක්ද?", ["අධිකාරිය", "අවසාන වගවීම", "කාර්යය", "උපදෙස්"], 1],
-  ["12", "09", "මෙහෙයවීම හා අභිප්‍රේරණය", "Autocratic, Democratic, Laissez-faire; මූල්‍ය හා මූල්‍ය නොවන ප්‍රතිලාභ.", "සහභාගීත්වය වැඩි ශෛලිය?", ["ප්‍රජාතන්ත්‍රවාදී", "ඒකාධිපති", "නිදහස්", "උදාසීන"], 0],
-  ["13", "01", "පාලනය කිරීම", "ප්‍රමිති → මැනීම → සැසඳීම → නිවැරදි කිරීම; Feedforward/Concurrent/Feedback.", "ක්‍රියාවලිය අතරතුර පාලනය?", ["පූර්ව", "සමගාමී", "පශ්චාත්", "බාහිර"], 1],
-  ["13", "02", "අලෙවිකරණ කළමනාකරණය", "4Ps (Product, Price, Place, Promotion), STP, Product Life Cycle.", "බෙදාහැරීමේ මාර්ග අයත් වන්නේ?", ["Product", "Price", "Place", "Promotion"], 2],
-  ["13", "03", "මානව සම්පත් කළමනාකරණය", "Recruitment, Selection, Induction, Training, Performance Appraisal.", "අයදුම්කරුවන් ආකර්ෂණය කිරීම?", ["Selection", "Recruitment", "Appraisal", "Transfer"], 1],
-  ["13", "04", "මෙහෙයුම් කළමනාකරණය", "ආදාන → ක්‍රියාවලිය → ප්‍රතිදාන, JIT, EOQ, TQM.", "අවශ්‍ය මොහොතේම තොග ලැබීම?", ["FIFO", "LIFO", "JIT", "ABC"], 2],
-  ["13", "05", "මූල්‍ය කළමනාකරණය", "Current Ratio, Working Capital, කෙටිකාලීන/දිගුකාලීන මූල්‍ය මූලාශ්‍ර.", "Current Ratio මනින්නේ?", ["ද්‍රවශීලතාව", "ණය ප්‍රමාණය", "ලාභාංශ", "විකුණුම්"], 0],
-  ["13", "06", "ව්‍යාපෘති කළමනාකරණය", "Initiation → Planning → Execution → Closure, Gantt Chart, Scope/Time/Cost.", "කාලසටහන් ගත කිරීමේ මෙවලම?", ["Gantt Chart", "Balance Sheet", "Invoice", "Ledger"], 0],
-  ["13", "07", "ව්‍යවසායකත්වය", "අවස්ථා හඳුනාගැනීම, ගණනය කළ අවදානම්, නවෝත්පාදනය, Business Plan.", "ව්‍යවසායකයෙකුගේ ප්‍රධාන ලක්ෂණය?", ["නවෝත්පාදනය", "අවදානම් මඟහැරීම", "ප්‍රතිපත්ති පමණක්", "නිෂ්ක්‍රීයතාව"], 0],
-  ["13", "08", "රජය හා ව්‍යාපාර", "බදු, බලපත්‍ර, නීති, CAA පාරිභෝගික ආරක්ෂණය, යටිතල පහසුකම්.", "පාරිභෝගික ආරක්ෂණ ආයතනය?", ["CAA", "CSE", "IPO", "ATM"], 0],
-  ["13", "09", "ජාත්‍යන්තර ව්‍යාපාර", "Export, Licensing, Franchising, Joint Venture, FDI, Tariffs, Quotas.", "සෘජු විදේශ ආයෝජනය?", ["FDI", "IPO", "POS", "PIN"], 0]
+const RAW_LESSONS = [
+  ["12","01","ව්‍යාපාරයේ ස්වභාවය",["Needs (අත්‍යවශ්‍ය) vs Wants (උවමනා).","ප්‍රධාන ආර්ථික අරමුණ: ලාභය උපරිම කිරීම.","අංශ: ප්‍රාථමික, ද්විතීයික, තෘතීයික."]],
+  ["12","02","ව්‍යාපාර පරිසරය",["අභ්‍යන්තර (පාලනය කළ හැක), කාර්ය (පාරිභෝගික/තරඟකරුවන්).","සාර්ව: PESTEL.","SWOT: Strengths, Weaknesses, Opportunities, Threats."]],
+  ["12","03","ව්‍යාපාර සංවිධාන ආකෘති",["තනි පුද්ගල: අසීමිත වගකීම.","හවුල්: 1890 ආඥාපනත, සාමාජිකයන් 2–20.","සමාගම්: 2007 අංක 7 පනත, සීමිත වගකීම."]],
+  ["12","04","සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර",["රැකියා උත්පාදනය හා ප්‍රාදේශීය සංවර්ධනය.","අභියෝග: ප්‍රාග්ධනය, තාක්ෂණය, වෙළඳපොළ."]],
+  ["12","05","සමාජ වගකීම හා ආචාර ධර්ම",["CSR: පාර්ශවකරුවන් කෙරෙහි වගකීම.","හරිත අලෙවිකරණය හා තිරසාර සංවර්ධනය."]],
+  ["12","06","කළමනාකරණය හැඳින්වීම",["මට්ටම්: ඉහළ (සංකල්පීය), මධ්‍යම (මානව), පහළ (තාක්ෂණික).","සඵලතාව = නිවැරදි දේ; කාර්යක්ෂමතාව = අඩු සම්පත්."]],
+  ["12","07","සැලසුම්කරණය",["SMART ඉලක්ක.","උපායමාර්ගික (දිගු), උපක්‍රමික (මධ්‍ය), මෙහෙයුම් (කෙටි)."]],
+  ["12","08","සංවිධානය කිරීම",["Span of Control, Unity of Command.","අධිකාරිය පැවරුවත් අවසාන වගවීම (Accountability) නොපැවරේ."]],
+  ["12","09","මෙහෙයවීම හා අභිප්‍රේරණය",["Autocratic, Democratic, Laissez-faire.","මූල්‍ය (බෝනස්) හා මූල්‍ය නොවන (ඇගයීම) ප්‍රතිලාභ."]],
+  ["13","01","පාලනය කිරීම",["ප්‍රමිති → මැනීම → සැසඳීම → නිවැරදි කිරීම.","පූර්ව (Feedforward), සමගාමී (Concurrent), පශ්චාත් (Feedback)."]],
+  ["13","02","අලෙවිකරණ කළමනාකරණය",["4Ps: Product, Price, Place, Promotion.","STP: Segmentation, Targeting, Positioning."]],
+  ["13","03","මානව සම්පත් කළමනාකරණය",["Recruitment (ආකර්ෂණය), Selection (තෝරා ගැනීම).","Induction, Training, Performance Appraisal."]],
+  ["13","04","මෙහෙයුම් කළමනාකරණය",["ආදාන → පරිවර්තනය → ප්‍රතිදාන.","JIT, EOQ, TQM, ඵලදායිතාව."]],
+  ["13","05","මූල්‍ය කළමනාකරණය",["Current Ratio = CA / CL.","Working Capital = CA - CL.","කෙටිකාලීන (අයිරා) vs දිගුකාලීන (කොටස්/ණය)."]],
+  ["13","06","ව්‍යාපෘති කළමනාකරණය",["ආරම්භය → සැලසුම → ක්‍රියාත්මක කිරීම → අවසන් කිරීම.","Gantt Chart; Scope, Time, Cost."]],
+  ["13","07","ව්‍යවසායකත්වය",["අවස්ථා හඳුනාගැනීම, ගණනය කළ අවදානම්, නවෝත්පාදනය.","Business Plan සකස් කිරීම."]],
+  ["13","08","රජය හා ව්‍යාපාර",["නියාමනය: බදු, බලපත්‍ර, නීති, CAA.","දිරිගැන්වීම: යටිතල පහසුකම්, අපනයන සහාය."]],
+  ["13","09","ජාත්‍යන්තර ව්‍යාපාර",["FDI, Joint Venture, Licensing, Franchising, Export.","බාධක: තීරුබදු (Tariffs), කෝටා (Quotas)."]]
 ];
 
-let grade = 'all', idx = 0, flipped = false;
-let xp = Number(localStorage.getItem('neon_xp') || 0);
-let answers = JSON.parse(localStorage.getItem('neon_ans') || '{}');
+// 72 MCQs (4 per lesson)
+const BANK = [];
+RAW_LESSONS.forEach(([g, u, title, notes], li) => {
+  BANK.push(
+    [g, title, `${title} (${u}) පාඩමේ මූලික අරමුණ කුමක්ද?`, ["කාර්යක්ෂමතාව හා සාර්ථකත්වය", "අනවශ්‍ය වියදම්", "නීති කඩ කිරීම", "තොග නැති කිරීම"], 0, notes[0]],
+    [g, title, `${title} සම්බන්ධයෙන් නිවැරදි ප්‍රකාශය:`, [notes[0], "කිසිදු සැලසුමක් අවශ්‍ය නැත", "පාරිභෝගිකයන් වැදගත් නැත", "වාර්තා අවශ්‍ය නැත"], 0, notes[0]],
+    [g, title, `A/L විභාගයේදී "${title}" පිළිතුරකට එක් කළ යුත්තේ:`, ["නිර්වචනය + උදාහරණය", "කතන්දරයක්", "ප්‍රශ්නය නැවත ලිවීම", "හිස් තැබීම"], 0, notes[notes.length - 1]],
+    [g, title, `${title} — Grade ${g} Unit ${u} යටතේ වැදගත් කරුණ:`, [notes[notes.length - 1], "විදේශ විනිමය පමණි", "බැංකු අයිරා පමණි", "කිසිවක් නැත"], 0, notes[notes.length - 1]]
+  );
+});
 
-const toast = (m) => { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); };
-const saveXp = (n) => { xp += n; localStorage.setItem('neon_xp', xp); document.getElementById('xpTag').textContent = `XP: ${xp}`; };
+let customBank = JSON.parse(localStorage.getItem('b3_custom_bank') || '[]');
+let savedAns = JSON.parse(localStorage.getItem('b3_ans') || '{}');
+let grade = 'all', selIdx = 0, subTab = 'notes', drillQueue = [], curDrill = null;
 
-function go(id, btn) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(`v-${id}`).classList.add('active');
-  btn.classList.add('active');
-  if (id === 'quiz') nextDrill();
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+function allBank(){ return [...BANK, ...customBank]; }
+
+function updateScore(){
+  let pts = 0;
+  Object.entries(savedAns).forEach(([k, v]) => { if (v.ok) pts += 10; });
+  document.getElementById('scorePill').textContent = `PTS: ${pts}`;
 }
 
-function setGrade(g, btn) {
+function go(id, btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'drill' && !curDrill) nextDrill();
+}
+
+function setGrade(g, btn){
   grade = g;
-  document.querySelectorAll('#v-lessons .chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.chips .chip').forEach(c=>c.classList.remove('active'));
   btn.classList.add('active');
-  renderGrid(); renderPanel();
+  renderGrid(); renderDetail();
 }
 
-function filtered() {
-  const q = document.getElementById('qInput').value.trim().toLowerCase();
-  return TOPICS.map((t, i) => ({ t, i })).filter(({ t }) => (grade === 'all' || t[0] === grade) && (!q || t[2].toLowerCase().includes(q)));
+function filteredLessons(){
+  const q = document.getElementById('qInp').value.trim().toLowerCase();
+  return RAW_LESSONS.map((l,i)=>({l,i})).filter(({l}) => (grade==='all'||l[0]===grade) && (!q || l[2].toLowerCase().includes(q)));
 }
 
-function renderGrid() {
-  const list = filtered();
-  if (!list.some(x => x.i === idx) && list.length) idx = list[0].i;
-  document.getElementById('grid').innerHTML = list.map(({ t, i }) => `
-    <div class="tile ${i === idx ? 'active' : ''}" onclick="idx=${i};flipped=false;renderGrid();renderPanel();">
-      <div class="k mono">G${t[0]} • U${t[1]}</div>
-      <div class="t">${t[2]}</div>
+function renderGrid(){
+  const list = filteredLessons();
+  if (!list.some(x=>x.i===selIdx) && list.length) selIdx = list[0].i;
+  document.getElementById('grid').innerHTML = list.map(({l,i})=>`
+    <div class="tile ${i===selIdx?'active':''}" onclick="selIdx=${i};renderGrid();renderDetail();">
+      <div class="k mono">G${l[0]} • U${l[1]}</div>
+      <div class="t">${l[2]}</div>
     </div>
   `).join('');
 }
 
-function renderPanel() {
-  const t = TOPICS[idx];
-  const picked = answers[idx];
-  document.getElementById('panel').innerHTML = `
-    <div class="card-head">
-      <span class="card-title">${t[2]}</span>
-      <button class="btn btn-sm" onclick="copyText('${t[2]}: ${t[3]}')">Copy Note</button>
+function renderDetail(){
+  const l = RAW_LESSONS[selIdx];
+  const lMcqs = allBank().filter(q=>q[1]===l[2]);
+  let body = '';
+  if (subTab === 'notes'){
+    body = l[3].map(n=>`<div class="note-item">• ${n}</div>`).join('');
+  } else {
+    body = lMcqs.map((q, qi)=>{
+      const key = `L_${selIdx}_${qi}`;
+      const picked = savedAns[key];
+      return `<div class="mcq">
+        <div style="font-weight:700;">${qi+1}. ${q[2]}</div>
+        ${q[3].map((o,oi)=>{
+          let cls='opt';
+          if(picked){ if(oi===q[4]) cls+=' ok'; else if(oi===picked.oi) cls+=' no'; }
+          return `<button class="${cls}" onclick="ansLesson('${key}',${oi},${q[4]})">${oi+1}) ${o}</button>`;
+        }).join('')}
+        <div class="exp" style="display:${picked?'block':'none'}">💡 ${q[5]}</div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('detail').innerHTML = `
+    <div class="row" style="margin-bottom:10px;">
+      <strong style="color:var(--cyan);">G${l[0]} • ${l[2]}</strong>
+      <div class="row" style="gap:6px;">
+        <button class="btn btn-sm ${subTab==='notes'?'btn-solid':''}" onclick="subTab='notes';renderDetail()">Notes</button>
+        <button class="btn btn-sm ${subTab==='mcq'?'btn-solid':''}" onclick="subTab='mcq';renderDetail()">MCQs (${lMcqs.length})</button>
+      </div>
     </div>
-    <div class="flash" onclick="flipped=!flipped;renderPanel();">
-      <div class="flash-lbl mono">${flipped ? 'EXAM KEY POINTS (TAP TO FLIP)' : 'FLASHCARD SUMMARY (TAP TO FLIP)'}</div>
-      <div class="flash-body">${flipped ? '• නිර්වචනය + උදාහරණයක් ලියන්න\n• වාසි / අවාසි 2ක්වත් සඳහන් කරන්න\n• ' + t[3] : t[3]}</div>
-    </div>
-    <div class="mcq">
-      <div style="font-weight:700;">${t[4]}</div>
-      ${t[5].map((o, oi) => {
-        let cls = 'opt';
-        if (picked !== undefined) { if (oi === t[6]) cls += ' ok'; else if (oi === picked) cls += ' no'; }
-        return `<button class="${cls}" onclick="pickMcq(${idx},${oi})">${oi + 1}) ${o}</button>`;
-      }).join('')}
-      <div class="exp" style="display:${picked !== undefined ? 'block' : 'none'}">Answer: ${t[5][t[6]]}</div>
-    </div>
+    ${body}
   `;
 }
 
-function pickMcq(i, oi) {
-  const first = answers[i] === undefined;
-  answers[i] = oi;
-  localStorage.setItem('neon_ans', JSON.stringify(answers));
-  if (first && oi === TOPICS[i][6]) { saveXp(15); toast('+15 XP!'); }
-  if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred(oi === TOPICS[i][6] ? 'success' : 'error');
-  renderPanel();
+function ansLesson(key, oi, ans){
+  savedAns[key] = { oi, ok: oi===ans };
+  localStorage.setItem('b3_ans', JSON.stringify(savedAns));
+  updateScore();
+  renderDetail();
 }
 
-function copyText(txt) { navigator.clipboard?.writeText(txt); toast('Copied!'); }
-
-function openApi() { document.getElementById('apiKey').value = localStorage.getItem('gemini_key') || ''; document.getElementById('apiModal').classList.add('open'); }
-function closeApi() { document.getElementById('apiModal').classList.remove('open'); }
-function saveApi() { localStorage.setItem('gemini_key', document.getElementById('apiKey').value.trim()); updateApiTag(); closeApi(); toast('Saved!'); }
-function clearApi() { localStorage.removeItem('gemini_key'); updateApiTag(); toast('Cleared'); }
-function updateApiTag() { const k = localStorage.getItem('gemini_key'); const el = document.getElementById('apiTag'); el.textContent = k ? 'GEMINI ON' : 'OFFLINE'; }
-
-function addMsg(role, text) { const c = document.getElementById('chat'); const d = document.createElement('div'); d.className = `bubble ${role}`; d.textContent = text; c.appendChild(d); c.scrollTop = c.scrollHeight; }
-async function ask(q) { document.getElementById('aiInp').value = q; await sendAi(); }
-async function sendAi() {
-  const inp = document.getElementById('aiInp'); const q = inp.value.trim(); if (!q) return; inp.value = '';
-  addMsg('u', q);
-  const key = localStorage.getItem('gemini_key');
-  if (!key) { addMsg('a', `Offline tip: "${q}" සඳහා නිර්වචනය, වර්ගීකරණය, වාසි/අවාසි සහ උදාහරණයක් ලියන්න.`); return; }
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: `Answer in Sinhala for Sri Lankan A/L Business Studies: ${q}` }] }] })
-    });
-    const j = await r.json();
-    addMsg('a', j?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'No reply.');
-  } catch { addMsg('a', 'Network error.'); }
-}
-
-function nextDrill() {
-  const r = Math.floor(Math.random() * TOPICS.length);
-  const t = TOPICS[r];
-  document.getElementById('drillBox').innerHTML = `
-    <div class="tag mono" style="margin-bottom:8px;">G${t[0]} • ${t[2]}</div>
-    <div style="font-weight:700;margin-bottom:8px;">${t[4]}</div>
-    ${t[5].map((o, oi) => `<button class="opt" onclick="this.classList.add(${oi===t[6]?"'ok'":"'no'"});if(${oi===t[6]})saveXp(10);">${oi+1}) ${o}</button>`).join('')}
+function nextDrill(){
+  const bank = allBank();
+  if (!drillQueue.length) drillQueue = [...bank].sort(()=>Math.random()-0.5);
+  curDrill = drillQueue.pop();
+  document.getElementById('drillLeft').textContent = `Remaining: ${drillQueue.length} / ${bank.length}`;
+  document.getElementById('drillCard').innerHTML = `
+    <div class="pill mono" style="margin-bottom:8px;">G${curDrill[0]} • ${curDrill[1]}</div>
+    <div style="font-weight:700;margin-bottom:8px;">${curDrill[2]}</div>
+    ${curDrill[3].map((o,oi)=>`<button class="opt" onclick="pickDrill(this,${oi},${curDrill[4]})">${oi+1}) ${o}</button>`).join('')}
+    <div class="exp" id="drillExp">💡 ${curDrill[5]}</div>
   `;
 }
 
-document.getElementById('xpTag').textContent = `XP: ${xp}`;
-updateApiTag();
-renderGrid();
-renderPanel();
+function pickDrill(btn, oi, ans){
+  const ok = oi===ans;
+  btn.classList.add(ok?'ok':'no');
+  document.getElementById('drillExp').style.display='block';
+  savedAns['D_'+Date.now()+'_'+Math.random()] = { oi, ok };
+  localStorage.setItem('b3_ans', JSON.stringify(savedAns));
+  updateScore();
+  toast(ok ? '+10 PTS!' : 'Try next');
+}
+
+function openApi(){ document.getElementById('apiInp').value=localStorage.getItem('gemini_key')||''; document.getElementById('apiModal').classList.add('open'); }
+function closeApi(){ document.getElementById('apiModal').classList.remove('open'); }
+function saveApi(){ localStorage.setItem('gemini_key',document.getElementById('apiInp').value.trim()); syncApi(); closeApi(); toast('API Key Saved'); }
+function clearApi(){ localStorage.removeItem('gemini_key'); syncApi(); toast('Cleared'); }
+function syncApi(){ const k=localStorage.getItem('gemini_key'); const b=document.getElementById('apiBadge'); b.textContent=k?'KEY SET':'NO KEY'; }
+
+async function callGeminiText(prompt){
+  const key = (localStorage.getItem('gemini_key')||'').trim();
+  if (!key) throw new Error('API Key set කරලා නැහැ (උඩ API Key button එකෙන් දාන්න).');
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+  const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+  if (!txt) throw new Error('Empty response from Gemini.');
+  return txt;
+}
+
+function addChat(cls, txt){ const c=document.getElementById('chat'); const d=document.createElement('div'); d.className='msg '+cls; d.textContent=txt; c.appendChild(d); c.scrollTop=c.scrollHeight; }
+
+async function sendAi(){
+  const inp=document.getElementById('aiInp'); const q=inp.value.trim(); if(!q) return; inp.value='';
+  addChat('u', q);
+  const btn=document.getElementById('sendBtn'); btn.disabled=true;
+  try{
+    const reply = await callGeminiText(`Sri Lankan A/L Business Studies (Sinhala) tutor. Answer clearly:\n${q}`);
+    addChat('a', reply);
+  }catch(e){
+    addChat('e', 'Error: ' + e.message);
+  }finally{ btn.disabled=false; }
+}
+
+async function aiAddDrillMcq(){
+  const l = RAW_LESSONS[selIdx];
+  const btn = document.getElementById('aiGenBtn'); btn.disabled = true;
+  try{
+    const raw = await callGeminiText(`Create 1 A/L Business Studies MCQ in Sinhala for "${l[2]}". Return ONLY JSON: {"q":"...","options":["...","...","...","..."],"answer":0,"exp":"..."}`);
+    const obj = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const item = [l[0], l[2], obj.q, obj.options, obj.answer, obj.exp || 'AI Generated'];
+    customBank.push(item);
+    localStorage.setItem('b3_custom_bank', JSON.stringify(customBank));
+    drillQueue.push(item);
+    toast('AI MCQ added to bank!');
+    nextDrill();
+  }catch(e){
+    toast('AI Error: ' + e.message);
+  }finally{ btn.disabled = false; }
+}
+
+function openOrEmbedVideo(){
+  const url = document.getElementById('vidUrl').value.trim();
+  const wrap = document.getElementById('vidPlayerWrap');
+  if (!url) return toast('Link එකක් දාන්න');
+  if (url.includes('t.me/')){
+    if (tg?.openTelegramLink) tg.openTelegramLink(url);
+    else window.open(url, '_blank');
+    wrap.innerHTML = `<div class="note-item">Telegram link opened: <a href="${url}" target="_blank" style="color:var(--cyan);">${url}</a></div>`;
+    return;
+  }
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  if (m){
+    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe><div style="margin-top:6px;"><a class="btn btn-sm" href="${url}" target="_blank">YouTube App එකේ Open කරන්න</a></div>`;
+  } else {
+    wrap.innerHTML = `<a class="btn btn-pink" href="${url}" target="_blank">Open Link</a>`;
+  }
+}
+
+syncApi(); updateScore(); renderGrid(); renderDetail();
 </script>
 </body>
 </html>
