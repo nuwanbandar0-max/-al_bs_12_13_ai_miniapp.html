@@ -16,345 +16,73 @@
       --text: var(--tg-theme-text-color, #f1f5f9);
       --muted: var(--tg-theme-hint-color, #94a3b8);
       --primary: var(--tg-theme-button-color, #38bdf8);
-      --primary-text: var(--tg-theme-button-text-color, #0f172a);
       --accent: #22c55e;
       --danger: #ef4444;
       --border: rgba(148, 163, 184, 0.22);
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 84px;
-      overflow-x: hidden;
-    }
-
-    header {
-      background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 100%);
-      color: #fff;
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    h1 { font-size: 1.18rem; font-weight: 700; }
+    body { font-family: 'Noto Sans Sinhala', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 84px; overflow-x: hidden; }
+    header { background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 100%); color: #fff; padding: 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 1.15rem; font-weight: 700; }
     .greeting { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
-
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    .pill {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .pill { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; }
+    .icon-btn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    main { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .tab-section { display: none; }
     .tab-section.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
-
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      white-space: nowrap;
-      cursor: pointer;
-    }
+    .chip { padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); white-space: nowrap; cursor: pointer; }
     .chip.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-
-    .search-box, input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
+    .search-box, input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none; }
     .search-box { flex: 1; min-width: 190px; }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .lesson-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .lesson-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; cursor: pointer; }
     .lesson-card.active { border-color: #38bdf8; background: var(--surface-2); }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-    }
-    .lesson-title { font-size: 0.94rem; font-weight: 700; margin-top: 5px; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.16); color: #38bdf8; }
+    .lesson-title { font-size: 0.92rem; font-weight: 700; margin-top: 5px; }
     .lesson-meta { font-size: 0.74rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .inner-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .inner-tab {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
+    .inner-tab { border: 1px solid var(--border); background: var(--bg); color: var(--muted); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
     .inner-tab.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
-
-    .note-box {
-      background: rgba(15, 23, 42, 0.55);
-      border-left: 4px solid #38bdf8;
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
+    .note-box { background: rgba(15,23,42,0.55); border-left: 4px solid #38bdf8; padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
     .note-box h3 { font-size: 0.95rem; color: #38bdf8; margin-bottom: 5px; }
     .note-box ul { padding-left: 18px; }
     .note-box li { margin-bottom: 4px; font-size: 0.9rem; }
-
-    .mcq-card {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
+    .mcq-card { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .mcq-q { font-weight: 600; margin-bottom: 8px; }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      margin-bottom: 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--accent); color: #bbf7d0; }
-    .opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
-    .mcq-exp {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      font-size: 0.84rem;
-      display: none;
-    }
-
-    .video-item {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
+    .opt-btn { width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.88rem; cursor: pointer; }
+    .opt-btn.correct { background: rgba(34,197,94,0.2); border-color: var(--accent); color: #bbf7d0; }
+    .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--danger); color: #fecaca; }
+    .mcq-exp { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(56,189,248,0.12); font-size: 0.84rem; display: none; }
+    .video-item { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .video-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #0284c7;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; text-decoration: none; }
     .btn-outline { background: transparent; border: 1px solid #38bdf8; color: #38bdf8; }
-    .btn-danger { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fecaca; }
+    .btn-danger { background: rgba(239,68,68,0.2); border: 1px solid var(--danger); color: #fecaca; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-    iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; margin-top: 8px; background: #000; }
-
-    .chat-box {
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      background: rgba(15, 23, 42, 0.6);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-    .msg {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      white-space: pre-line;
-      max-width: 92%;
-    }
+    iframe { width: 100%; aspect-ratio: 16/9; border: none; border-radius: 10px; margin-top: 8px; background: #000; }
+    .chat-box { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .msg { padding: 9px 12px; border-radius: 10px; font-size: 0.88rem; white-space: pre-line; max-width: 92%; }
     .msg.user { background: #0284c7; color: #fff; align-self: flex-end; }
     .msg.ai { background: var(--surface-2); color: var(--text); align-self: flex-start; border: 1px solid var(--border); }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 100;
-    }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
     .modal.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      width: 100%;
-      max-width: 460px;
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
-      z-index: 45;
-    }
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      flex: 1;
-    }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 460px; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 45; }
+    .nav-item { background: none; border: none; color: var(--muted); font-family: inherit; font-size: 0.76rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; flex: 1; }
     .nav-item.active { color: #38bdf8; }
-
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0284c7;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 200;
-    }
+    .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: #0284c7; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-
 <header>
   <div class="header-top">
     <div>
@@ -369,22 +97,19 @@
 </header>
 
 <main>
-  <!-- TAB 1: BS 12 & 13 LESSONS -->
   <section id="tab-lessons" class="tab-section active">
     <div class="controls">
       <div class="chip-row">
-        <button class="chip active" onclick="setGrade('all', this)">සියල්ල</button>
-        <button class="chip" onclick="setGrade('12', this)">12 ශ්‍රේණිය</button>
-        <button class="chip" onclick="setGrade('13', this)">13 ශ්‍රේණිය</button>
+        <button class="chip active" onclick="setGrade('all', this)">සියල්ල (18)</button>
+        <button class="chip" onclick="setGrade('12', this)">12 ශ්‍රේණිය (9)</button>
+        <button class="chip" onclick="setGrade('13', this)">13 ශ්‍රේණිය (9)</button>
       </div>
       <input type="text" id="searchInput" class="search-box" placeholder="පාඩමක් හෝ මාතෘකාවක් සොයන්න..." oninput="renderLessons()" />
     </div>
-
     <div class="lesson-grid" id="lessonGrid"></div>
     <div class="card" id="detailPanel"></div>
   </section>
 
-  <!-- TAB 2: AI ASSISTANT -->
   <section id="tab-ai" class="tab-section">
     <div class="card">
       <div class="card-title">
@@ -397,11 +122,9 @@
         <button class="chip" onclick="quickPrompt('A/L Business Studies 4Ps MCQ එකක් සාදා පැහැදිලි කරන්න')">AI MCQ</button>
         <button class="chip" onclick="quickPrompt('අලෙවිකරණ මිශ්‍රය ගැන කෙටි රචනාවක් ලියන්න')">Short Essay</button>
       </div>
-
       <div class="chat-box" id="chatBox">
-        <div class="msg ai">ආයුබෝවන්! මම ඔබේ A/L Business Studies (12 & 13) AI Assistant. පාඩමක short note එකක්, MCQ එකක් හෝ තේරුම් නොගත් තැනක් මෙතනින් අහන්න. (⚙️ API Key බොත්තමෙන් Gemini API key එක save කළ හැක.)</div>
+        <div class="msg ai">ආයුබෝවන්! මම ඔබේ A/L Business Studies (12 & 13) AI Assistant. පාඩම් 18ම ඇතුළත්.</div>
       </div>
-
       <div class="video-row">
         <input type="text" id="aiInput" style="flex:1;margin:0;" placeholder="ප්‍රශ්නයක් හෝ මාතෘකාවක් ලියන්න..." onkeydown="if(event.key==='Enter')sendAiChat()" />
         <button class="btn" id="sendAiBtn" onclick="sendAiChat()">යවන්න</button>
@@ -409,14 +132,12 @@
     </div>
   </section>
 
-  <!-- TAB 3: AI MCQ & ESSAY GENERATOR -->
   <section id="tab-tools" class="tab-section">
     <div class="card">
       <div class="card-title">✨ AI A/L BS MCQ Generator</div>
       <select id="aiMcqLesson" style="margin-bottom:8px;"></select>
       <button class="btn" id="genMcqBtn" onclick="generateAiMcqForLesson()">🤖 තෝරාගත් පාඩමට AI MCQ එකක් එක් කරන්න</button>
     </div>
-
     <div class="card">
       <div class="card-title">✍️ AI රචනා / Short Note Writer</div>
       <input type="text" id="essayTopic" placeholder="මාතෘකාව (උදා: ශ්‍රී ලංකාවේ සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර)..." style="margin-bottom:8px;" />
@@ -430,16 +151,13 @@
   </section>
 </main>
 
-<!-- SETTINGS MODAL -->
 <div class="modal" id="settingsModal" onclick="if(event.target===this)closeSettings()">
   <div class="modal-box">
     <div class="card-title">
       <span>⚙️ Gemini API Key Settings</span>
       <button class="btn btn-sm btn-outline" onclick="closeSettings()">✕</button>
     </div>
-    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
-      Key එක ඔබේ browser එකේ (`localStorage`) පමණක් save වේ. නැතිනම් offline fallback ක්‍රියා කරයි.
-    </p>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Key එක ඔබේ browser එකේ (`localStorage`) පමණක් save වේ.</p>
     <input type="password" id="apiKeyInput" placeholder="AIzaSy..." style="margin-bottom:10px;" />
     <div class="video-row">
       <button class="btn" style="flex:1;" onclick="saveApiKey()">Save Key</button>
@@ -449,15 +167,9 @@
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab('lessons', this)">
-    <span>📘</span><span>පාඩම් (12 & 13)</span>
-  </button>
-  <button class="nav-item" onclick="switchTab('ai', this)">
-    <span>🤖</span><span>AI Assistant</span>
-  </button>
-  <button class="nav-item" onclick="switchTab('tools', this)">
-    <span>✨</span><span>MCQ & Essay AI</span>
-  </button>
+  <button class="nav-item active" onclick="switchTab('lessons', this)"><span>📘</span><span>පාඩම් (18)</span></button>
+  <button class="nav-item" onclick="switchTab('ai', this)"><span>🤖</span><span>AI Assistant</span></button>
+  <button class="nav-item" onclick="switchTab('tools', this)"><span>✨</span><span>MCQ & Essay AI</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -465,362 +177,116 @@
 <script>
 const tg = window.Telegram?.WebApp;
 if (tg) {
-  tg.ready();
-  tg.expand();
+  tg.ready(); tg.expand();
   const u = tg.initDataUnsafe?.user;
-  if (u?.first_name) {
-    document.getElementById('userGreeting').textContent = `ආයුබෝවන් ${u.first_name}! • BS 12 & 13 + AI Assistant`;
-  }
+  if (u?.first_name) document.getElementById('userGreeting').textContent = `ආයුබෝවන් ${u.first_name}! • BS 12 & 13 (18 Lessons)`;
 }
-
-function haptic(type = 'light') {
-  if (tg?.HapticFeedback) {
-    if (type === 'success' || type === 'error') tg.HapticFeedback.notificationOccurred(type);
-    else tg.HapticFeedback.impactOccurred(type);
-  }
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
+function haptic(type='light'){ if(tg?.HapticFeedback){ if(type==='success'||type==='error') tg.HapticFeedback.notificationOccurred(type); else tg.HapticFeedback.impactOccurred(type); } }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
 const LESSONS = [
-  {
-    id: "g12-1", grade: "12", unit: "01", title: "ව්‍යාපාර හැඳින්වීම",
-    notes: [{ heading: "මූලික කරුණු", points: ["අවශ්‍යතා හා උවමනා තෘප්තිමත් කිරීමට භාණ්ඩ/සේවා සැපයීම.", "ප්‍රධාන අරමුණ: ලාභය උපරිම කිරීම.", "අංශ: ප්‍රාථමික, ද්විතීයික, තෘතීයික."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "ව්‍යාපාරයක ප්‍රධාන ආර්ථික අරමුණ කුමක්ද?", options: ["නිවාඩු දීම", "ලාභය උපරිම කිරීම", "බදු ගෙවීම", "ප්‍රචාරණය"], answer: 1, exp: "ලාභය උපරිම කිරීම මූලික ආර්ථික අරමුණයි." }],
-    videos: [
-      { title: "වීඩියෝ 01: සම්පූර්ණ පාඩම", query: "AL Business Studies Grade 12 Lesson 1 Sinhala" },
-      { title: "වීඩියෝ 02: Past Paper MCQ", query: "AL Business Studies Lesson 1 MCQ Sinhala" }
-    ]
-  },
-  {
-    id: "g12-2", grade: "12", unit: "02", title: "ව්‍යාපාර පරිසරය",
-    notes: [{ heading: "පරිසර වර්ග", points: ["අභ්‍යන්තර (පාලනය කළ හැක).", "කාර්ය (පාරිභෝගික, තරඟකරුවන්, සැපයුම්කරුවන්).", "සාර්ව - PESTEL."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "සාර්ව පරිසර සාධකයක් නොවන්නේ කුමක්ද?", options: ["උද්ධමනය", "තාක්ෂණය", "තරඟකරුවන්", "නීති"], answer: 2, exp: "තරඟකරුවන් කාර්ය පරිසරයට අයත්ය." }],
-    videos: [
-      { title: "වීඩියෝ 01: PESTEL පාඩම", query: "AL BS PESTEL macro environment Sinhala" },
-      { title: "වීඩියෝ 02: MCQ Discussion", query: "AL Business Studies Business Environment MCQ Sinhala" }
-    ]
-  },
-  {
-    id: "g12-4", grade: "12", unit: "04", title: "ව්‍යාපාර සංවිධාන",
-    notes: [{ heading: "සංවිධාන වර්ග", points: ["තනි පුද්ගල (අසීමිත වගකීම).", "හවුල් (2–20, 1890 ආඥාපනත).", "සමාගම් (2007 අංක 7 පනත, සීමිත වගකීම)."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "හවුල් ව්‍යාපාරයක උපරිම සාමාජික සංඛ්‍යාව කීයද?", options: ["10", "20", "50", "සීමාවක් නැත"], answer: 1, exp: "සාමාන්‍ය හවුල් ව්‍යාපාරයක උපරිම සාමාජික සංඛ්‍යාව 20 කි." }],
-    videos: [
-      { title: "වීඩියෝ 01: තනි පුද්ගල & හවුල්", query: "AL Business Studies Sole Proprietorship Partnership Sinhala" },
-      { title: "වීඩියෝ 02: සමාගම් පනත", query: "AL Business Studies Companies Sinhala" }
-    ]
-  },
-  {
-    id: "g13-1", grade: "13", unit: "01", title: "කළමනාකරණය (POLC)",
-    notes: [{ heading: "කාර්යයන්", points: ["Planning, Organizing, Leading, Controlling.", "සඵලතාව = නිවැරදි දේ කිරීම.", "කාර්යක්ෂමතාව = අඩු සම්පත් වලින් වැඩි ප්‍රතිඵල."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "‘නිවැරදි දේ කිරීම’ යනු කුමක්ද?", options: ["කාර්යක්ෂමතාව", "සඵලතාව", "පාලනය", "සැලසුම්"], answer: 1, exp: "Effectiveness යනු නිවැරදි දේ කිරීමයි." }],
-    videos: [
-      { title: "වීඩියෝ 01: POLC පාඩම", query: "AL Business Studies Management Grade 13 Sinhala" },
-      { title: "වීඩියෝ 02: Leading & Controlling", query: "AL BS Leading Controlling Sinhala" }
-    ]
-  },
-  {
-    id: "g13-2", grade: "13", unit: "02", title: "අලෙවිකරණය (4Ps)",
-    notes: [{ heading: "අලෙවිකරණ මිශ්‍රය", points: ["Product, Price, Place, Promotion."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "බෙදාහැරීමේ මාර්ග අයත් වන්නේ කුමන P සාධකයටද?", options: ["Product", "Price", "Place", "Promotion"], answer: 2, exp: "Place යටතට බෙදාහැරීමේ මාර්ග ගැනේ." }],
-    videos: [
-      { title: "වීඩියෝ 01: 4Ps පාඩම", query: "AL Business Studies Marketing Sinhala" }
-    ]
-  },
-  {
-    id: "g13-3", grade: "13", unit: "03", title: "මානව සම්පත් කළමනාකරණය (HRM)",
-    notes: [{ heading: "HRM කාර්යයන්", points: ["Planning, Recruitment, Selection, Training, Appraisal."] }],
-    mcqs: [{ year: "2020–2025 Style", q: "අයදුම්කරුවන් ආකර්ෂණය කිරීම කුමක්ද?", options: ["Selection", "Recruitment", "Training", "Appraisal"], answer: 1, exp: "Recruitment යනු ආකර්ෂණය කිරීමයි." }],
-    videos: [
-      { title: "වීඩියෝ 01: HRM පාඩම", query: "AL Business Studies HRM Sinhala" }
-    ]
-  }
+  { id:"g12-1", grade:"12", unit:"01", title:"ව්‍යාපාර හැඳින්වීම", notes:[{heading:"මූලික කරුණු",points:["අවශ්‍යතා හා උවමනා තෘප්තිමත් කිරීමට භාණ්ඩ/සේවා සැපයීම.","ප්‍රධාන අරමුණ: ලාභය උපරිම කිරීම.","අංශ: ප්‍රාථමික, ද්විතීයික, තෘතීයික."]}], mcqs:[{year:"2020–2025",q:"ව්‍යාපාරයක ප්‍රධාන ආර්ථික අරමුණ කුමක්ද?",options:["නිවාඩු දීම","ලාභය උපරිම කිරීම","බදු ගෙවීම","ප්‍රචාරණය"],answer:1,exp:"ලාභය උපරිම කිරීම මූලික ආර්ථික අරමුණයි."}], videos:[{title:"වීඩියෝ 01: සම්පූර්ණ පාඩම",query:"AL Business Studies Grade 12 Lesson 1 Sinhala"}] },
+  { id:"g12-2", grade:"12", unit:"02", title:"ව්‍යාපාර පරිසරය", notes:[{heading:"පරිසර වර්ග",points:["අභ්‍යන්තර (පාලනය කළ හැක).","කාර්ය (පාරිභෝගික, තරඟකරුවන්, සැපයුම්කරුවන්).","සාර්ව - PESTEL."]}], mcqs:[{year:"2020–2025",q:"සාර්ව පරිසර සාධකයක් නොවන්නේ කුමක්ද?",options:["උද්ධමනය","තාක්ෂණය","තරඟකරුවන්","නීති"],answer:2,exp:"තරඟකරුවන් කාර්ය පරිසරයට අයත්ය."}], videos:[{title:"වීඩියෝ 01: PESTEL පාඩම",query:"AL BS PESTEL macro environment Sinhala"}] },
+  { id:"g12-3", grade:"12", unit:"03", title:"ව්‍යාපාර සංවිධාන ආකෘති", notes:[{heading:"ප්‍රධාන ආකෘති",points:["තනි පුද්ගල (අසීමිත වගකීම).","හවුල් (1890 ආඥාපනත).","සමාගම් (2007 අංක 7 පනත, සීමිත වගකීම)."]}], mcqs:[{year:"2020–2025",q:"හවුල් ව්‍යාපාරයක උපරිම සාමාජික සංඛ්‍යාව කීයද?",options:["10","20","50","සීමාවක් නැත"],answer:1,exp:"සාමාන්‍ය හවුල් ව්‍යාපාරයක උපරිම සාමාජික සංඛ්‍යාව 20 කි."}], videos:[{title:"වීඩියෝ 01: ව්‍යාපාර සංවිධාන",query:"AL Business Studies Business Organizations Sinhala"}] },
+  { id:"g12-4", grade:"12", unit:"04", title:"සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර", notes:[{heading:"SME",points:["රැකියා උත්පාදනය හා නවෝත්පාදනය.","ප්‍රාදේශීය සංවර්ධනය.","අභියෝග: ප්‍රාග්ධනය හා තාක්ෂණය."]}], mcqs:[{year:"2020–2025",q:"SME ව්‍යාපාර වලට පොදුවේ ඇති ගැටලුවකි:",options:["අධික ප්‍රාග්ධනය","මූල්‍ය ප්‍රවේශය සීමිත වීම","ඒකාධිකාරය","සේවක අතිරික්තය"],answer:1,exp:"ණය හා ප්‍රාග්ධන ප්‍රවේශය අභියෝගයකි."}], videos:[{title:"වීඩියෝ 01: SME පාඩම",query:"AL Business Studies SME Sinhala"}] },
+  { id:"g12-5", grade:"12", unit:"05", title:"සමාජ වගකීම හා ආචාර ධර්ම", notes:[{heading:"CSR & Ethics",points:["පාර්ශවකරුවන් කෙරෙහි වගකීම.","පරිසර සංරක්ෂණය.","ව්‍යාපාර ආචාර ධර්ම."]}], mcqs:[{year:"2020–2025",q:"CSR යන්නෙන් අදහස් වන්නේ:",options:["Corporate Sales Return","Corporate Social Responsibility","Central Stock Register","Capital Service Ratio"],answer:1,exp:"CSR යනු ආයතනික සමාජ වගකීමයි."}], videos:[{title:"වීඩියෝ 01: CSR පාඩම",query:"AL Business Studies CSR ethics Sinhala"}] },
+  { id:"g12-6", grade:"12", unit:"06", title:"කළමනාකරණය හැඳින්වීම", notes:[{heading:"මූලිකාංශ",points:["මට්ටම්: ඉහළ, මධ්‍යම, පහළ.","කුසලතා: තාක්ෂණික, මානව, සංකල්පීය."]}], mcqs:[{year:"2020–2025",q:"ඉහළ කළමනාකරණයට වඩාත්ම අවශ්‍ය කුසලතාව:",options:["සංකල්පීය","යන්ත්‍ර","ගොනුකරණය","මුරකාවල්"],answer:0,exp:"උපායමාර්ග සඳහා සංකල්පීය කුසලතාව වැදගත්ය."}], videos:[{title:"වීඩියෝ 01: කළමනාකරණය",query:"AL Business Studies Introduction to Management Sinhala"}] },
+  { id:"g12-7", grade:"12", unit:"07", title:"සැලසුම්කරණය", notes:[{heading:"Planning",points:["උපායමාර්ගික, උපක්‍රමික, මෙහෙයුම්.","SMART ඉලක්ක."]}], mcqs:[{year:"2020–2025",q:"SMART ඉලක්ක වල 'M' අකුරෙන් දැක්වෙන්නේ:",options:["Modern","Measurable","Manual","Marginal"],answer:1,exp:"Measurable යනු මැනිය හැකි බවයි."}], videos:[{title:"වීඩියෝ 01: සැලසුම්කරණය",query:"AL Business Studies Planning Sinhala"}] },
+  { id:"g12-8", grade:"12", unit:"08", title:"සංවිධානය කිරීම", notes:[{heading:"Organizing",points:["කාර්ය බෙදා දීම හා බලය පැවරීම.","පාලන පරාසය (Span of Control)."]}], mcqs:[{year:"2020–2025",q:"බලය පැවරීමේදී පැවරිය නොහැක්කේ:",options:["අධිකාරිය","කාර්යය","අවසාන වගවීම","උපදෙස්"],answer:2,exp:"Accountability පැවරිය නොහැක."}], videos:[{title:"වීඩියෝ 01: සංවිධානය කිරීම",query:"AL Business Studies Organizing Sinhala"}] },
+  { id:"g12-9", grade:"12", unit:"09", title:"මෙහෙයවීම හා අභිප්‍රේරණය", notes:[{heading:"Leading",points:["Autocratic, Democratic, Laissez-faire.","මූල්‍ය හා මූල්‍ය නොවන ප්‍රතිලාභ."]}], mcqs:[{year:"2020–2025",q:"සේවක සහභාගීත්වය වැඩි නායකත්ව ශෛලිය:",options:["ප්‍රජාතන්ත්‍රවාදී","ඒකාධිපති","නිදහස්","උදාසීන"],answer:0,exp:"ප්‍රජාතන්ත්‍රවාදී ශෛලියේදී සහභාගීත්වය ඉහළය."}], videos:[{title:"වීඩියෝ 01: අභිප්‍රේරණය",query:"AL Business Studies Motivation Leadership Sinhala"}] },
+  { id:"g13-1", grade:"13", unit:"01", title:"පාලනය කිරීම (POLC)", notes:[{heading:"Controlling",points:["ප්‍රමිති සමඟ සැබෑ ක්‍රියාකාරිත්වය සැසඳීම.","සඵලතාව = නිවැරදි දේ කිරීම."]}], mcqs:[{year:"2020–2025",q:"‘නිවැරදි දේ කිරීම’ යනු:",options:["කාර්යක්ෂමතාව","සඵලතාව","පාලනය","සැලසුම්"],answer:1,exp:"Effectiveness යනු නිවැරදි දේ කිරීමයි."}], videos:[{title:"වීඩියෝ 01: පාලනය කිරීම",query:"AL Business Studies Controlling Sinhala"}] },
+  { id:"g13-2", grade:"13", unit:"02", title:"අලෙවිකරණ කළමනාකරණය (4Ps)", notes:[{heading:"4Ps",points:["Product, Price, Place, Promotion.","STP & PLC."]}], mcqs:[{year:"2020–2025",q:"බෙදාහැරීමේ මාර්ග අයත් වන්නේ:",options:["Product","Price","Place","Promotion"],answer:2,exp:"Place යටතට බෙදාහැරීමේ මාර්ග ගැනේ."}], videos:[{title:"වීඩියෝ 01: 4Ps පාඩම",query:"AL Business Studies Marketing Sinhala"}] },
+  { id:"g13-3", grade:"13", unit:"03", title:"මානව සම්පත් කළමනාකරණය (HRM)", notes:[{heading:"HRM",points:["Recruitment, Selection, Training, Appraisal."]}], mcqs:[{year:"2020–2025",q:"අයදුම්කරුවන් ආකර්ෂණය කිරීම:",options:["Selection","Recruitment","Training","Appraisal"],answer:1,exp:"Recruitment යනු ආකර්ෂණය කිරීමයි."}], videos:[{title:"වීඩියෝ 01: HRM පාඩම",query:"AL Business Studies HRM Sinhala"}] },
+  { id:"g13-4", grade:"13", unit:"04", title:"මෙහෙයුම් කළමනාකරණය", notes:[{heading:"Operations",points:["ආදාන → ක්‍රියාවලිය → ප්‍රතිදාන.","EOQ, JIT, TQM."]}], mcqs:[{year:"2020–2025",q:"අවශ්‍ය මොහොතේම තොග ලැබෙන ක්‍රමය:",options:["FIFO","LIFO","JIT","ABC"],answer:2,exp:"Just-In-Time (JIT) මගින් තොග අවම වේ."}], videos:[{title:"වීඩියෝ 01: මෙහෙයුම්",query:"AL Business Studies Operations Management Sinhala"}] },
+  { id:"g13-5", grade:"13", unit:"05", title:"මූල්‍ය කළමනාකරණය", notes:[{heading:"Finance",points:["කාරක ප්‍රාග්ධනය, අනුපාත, ආයෝජන ඇගයීම."]}], mcqs:[{year:"2020–2025",q:"ද්‍රවශීලතාව මැනීමට භාවිත කරන්නේ:",options:["Current Ratio","Debt Equity","P/E Ratio","ROI"],answer:0,exp:"Current Ratio කෙටිකාලීන ද්‍රවශීලතාව පෙන්වයි."}], videos:[{title:"වීඩියෝ 01: මූල්‍ය කළමනාකරණය",query:"AL Business Studies Financial Management Sinhala"}] },
+  { id:"g13-6", grade:"13", unit:"06", title:"ව්‍යාපෘති කළමනාකරණය", notes:[{heading:"Project",points:["Gantt Chart, CPM/PERT, පිරිවැය හා කාලය."]}], mcqs:[{year:"2020–2025",q:"කාලසටහන් ගත කිරීමට භාවිත කරන්නේ:",options:["Gantt Chart","Balance Sheet","SWOT","Pay Slip"],answer:0,exp:"Gantt Chart මගින් කාලරාමු පෙන්වයි."}], videos:[{title:"වීඩියෝ 01: ව්‍යාපෘති",query:"AL Business Studies Project Management Sinhala"}] },
+  { id:"g13-7", grade:"13", unit:"07", title:"ව්‍යවසායකත්වය", notes:[{heading:"Entrepreneurship",points:["අවස්ථා, අවදානම් දැරීම, නවෝත්පාදනය."]}], mcqs:[{year:"2020–2025",q:"ව්‍යවසායකයෙකුගේ ප්‍රධාන ලක්ෂණයකි:",options:["අවදානම් මඟහැරීම","නවෝත්පාදනය","ප්‍රතිපත්ති පමණක්","වෙනස්කම් ප්‍රතික්ෂේප"],answer:1,exp:"නවෝත්පාදනය ව්‍යවසායකත්වයේ හරයයි."}], videos:[{title:"වීඩියෝ 01: ව්‍යවසායකත්වය",query:"AL Business Studies Entrepreneurship Sinhala"}] },
+  { id:"g13-8", grade:"13", unit:"08", title:"රජය හා ව්‍යාපාර", notes:[{heading:"Role of Govt",points:["බදු, නීති, බලපත්‍ර, පාරිභෝගික ආරක්ෂණය."]}], mcqs:[{year:"2020–2025",q:"ව්‍යාපාර නියාමනයට රජය භාවිත කරන්නේ:",options:["බදු හා බලපත්‍ර","දැන්වීම්","තොග ගණනය","සම්මුඛ පරීක්ෂණ"],answer:0,exp:"බදු, නීති සහ බලපත්‍ර රජයේ මැදිහත්වීම් වේ."}], videos:[{title:"වීඩියෝ 01: රජය හා ව්‍යාපාර",query:"AL Business Studies Government and Business Sinhala"}] },
+  { id:"g13-9", grade:"13", unit:"09", title:"ජාත්‍යන්තර ව්‍යාපාර", notes:[{heading:"Global",points:["ආනයන, අපනයන, FDI, තීරුබදු, වෙළඳ ගිවිසුම්."]}], mcqs:[{year:"2020–2025",q:"සෘජු විදේශ ආයෝජනය හැඳින්වෙන්නේ:",options:["FDI","IPO","ATM","POS"],answer:0,exp:"Foreign Direct Investment (FDI)." }], videos:[{title:"වීඩියෝ 01: ජාත්‍යන්තර ව්‍යාපාර",query:"AL Business Studies International Business Sinhala"}] }
 ];
 
-let currentGrade = 'all';
-let selectedLessonId = LESSONS[0].id;
-let currentInnerTab = 'notes';
+let currentGrade='all', selectedLessonId=LESSONS[0].id, currentInnerTab='notes';
+const savedAnswers=JSON.parse(localStorage.getItem('bs_ai_answers')||'{}');
+const savedSlots=JSON.parse(localStorage.getItem('bs_ai_slots')||'{}');
+const customMcqs=JSON.parse(localStorage.getItem('bs_ai_custom_mcqs')||'{}');
 
-const savedAnswers = JSON.parse(localStorage.getItem('bs_ai_answers') || '{}');
-const savedSlots = JSON.parse(localStorage.getItem('bs_ai_slots') || '{}');
-const customMcqs = JSON.parse(localStorage.getItem('bs_ai_custom_mcqs') || '{}');
+function getApiKey(){ return localStorage.getItem('gemini_api_key')||''; }
+function updateApiBadge(){ const b=document.getElementById('apiStatusBadge'), hasKey=!!getApiKey(); b.textContent=hasKey?'Gemini Connected':'Offline Fallback'; b.style.background=hasKey?'rgba(34,197,94,0.2)':'rgba(56,189,248,0.16)'; b.style.color=hasKey?'#bbf7d0':'#38bdf8'; }
+function openSettings(){ document.getElementById('apiKeyInput').value=getApiKey(); document.getElementById('settingsModal').classList.add('open'); }
+function closeSettings(){ document.getElementById('settingsModal').classList.remove('open'); }
+function saveApiKey(){ localStorage.setItem('gemini_api_key', document.getElementById('apiKeyInput').value.trim()); updateApiBadge(); closeSettings(); showToast('API Key save වුණා!'); }
+function clearApiKey(){ localStorage.removeItem('gemini_api_key'); document.getElementById('apiKeyInput').value=''; updateApiBadge(); showToast('API Key ඉවත් කළා.'); }
 
-function getApiKey() {
-  return localStorage.getItem('gemini_api_key') || '';
+async function callGemini(prompt, fallbackText){
+  const key=getApiKey(); if(!key) return fallbackText;
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const data=await res.json();
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim()||fallbackText;
+  }catch(_){ return fallbackText; }
 }
 
-function updateApiBadge() {
-  const b = document.getElementById('apiStatusBadge');
-  const hasKey = !!getApiKey();
-  b.textContent = hasKey ? 'Gemini Connected' : 'Offline Fallback';
-  b.style.background = hasKey ? 'rgba(34,197,94,0.2)' : 'rgba(56,189,248,0.16)';
-  b.style.color = hasKey ? '#bbf7d0' : '#38bdf8';
-}
+function switchTab(id, el){ haptic('light'); document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); document.getElementById(`tab-${id}`).classList.add('active'); el.classList.add('active'); }
+function setGrade(g, el){ currentGrade=g; document.querySelectorAll('#tab-lessons .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderLessons(); renderDetail(); }
+function getAllMcqs(l){ return [...l.mcqs, ...(customMcqs[l.id]||[])]; }
+function updateScorePill(){ let s=0; LESSONS.forEach(l=>getAllMcqs(l).forEach((m,i)=>{ if(savedAnswers[`${l.id}_${i}`]===m.answer) s+=10; })); document.getElementById('scorePill').textContent=`MCQ ලකුණු: ${s}`; }
 
-function openSettings() {
-  document.getElementById('apiKeyInput').value = getApiKey();
-  document.getElementById('settingsModal').classList.add('open');
-}
-function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
-function saveApiKey() {
-  localStorage.setItem('gemini_api_key', document.getElementById('apiKeyInput').value.trim());
-  updateApiBadge();
-  closeSettings();
-  showToast('API Key save වුණා!');
-}
-function clearApiKey() {
-  localStorage.removeItem('gemini_api_key');
-  document.getElementById('apiKeyInput').value = '';
-  updateApiBadge();
-  showToast('API Key ඉවත් කළා.');
-}
-
-async function callGemini(prompt, fallbackText) {
-  const key = getApiKey();
-  if (!key) return fallbackText;
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    const data = await res.json();
-    const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    return out ? out.trim() : fallbackText;
-  } catch (e) {
-    return fallbackText;
-  }
-}
-
-function switchTab(id, el) {
-  haptic('light');
-  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById(`tab-${id}`).classList.add('active');
-  el.classList.add('active');
-}
-
-function setGrade(g, el) {
-  currentGrade = g;
-  document.querySelectorAll('#tab-lessons .chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  renderLessons();
-  renderDetail();
-}
-
-function getAllMcqs(lesson) {
-  return [...lesson.mcqs, ...(customMcqs[lesson.id] || [])];
-}
-
-function updateScorePill() {
-  let score = 0;
-  LESSONS.forEach(l => {
-    getAllMcqs(l).forEach((m, i) => {
-      if (savedAnswers[`${l.id}_${i}`] === m.answer) score += 10;
-    });
-  });
-  document.getElementById('scorePill').textContent = `MCQ ලකුණු: ${score}`;
-}
-
-function renderLessons() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  const list = LESSONS.filter(l => (currentGrade === 'all' || l.grade === currentGrade) && (!q || l.title.toLowerCase().includes(q)));
-  if (!list.some(l => l.id === selectedLessonId) && list.length) selectedLessonId = list[0].id;
-  document.getElementById('lessonGrid').innerHTML = list.map(l => `
-    <div class="lesson-card ${l.id === selectedLessonId ? 'active' : ''}" onclick="selectLesson('${l.id}')">
+function renderLessons(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const list=LESSONS.filter(l=>(currentGrade==='all'||l.grade===currentGrade)&&(!q||l.title.toLowerCase().includes(q)));
+  if(!list.some(l=>l.id===selectedLessonId)&&list.length) selectedLessonId=list[0].id;
+  document.getElementById('lessonGrid').innerHTML=list.map(l=>`
+    <div class="lesson-card ${l.id===selectedLessonId?'active':''}" onclick="selectLesson('${l.id}')">
       <span class="badge">${l.grade} ශ්‍රේණිය • ${l.unit}</span>
       <div class="lesson-title">${l.title}</div>
       <div class="lesson-meta"><span>MCQ: ${getAllMcqs(l).length}</span><span>🎬 ${l.videos.length}</span></div>
     </div>
   `).join('');
 }
+function selectLesson(id){ selectedLessonId=id; renderLessons(); renderDetail(); }
+function extractYtId(val){ if(!val) return ''; val=val.trim(); if(/^[a-zA-Z0-9_-]{11}$/.test(val)) return val; const m=val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m?m[1]:''; }
+function saveSlot(lessonId, idx){ const vid=extractYtId(document.getElementById(`slotInp_${idx}`).value); if(!vid) return showToast('වලංගු YouTube link එකක් දමන්න.'); if(!savedSlots[lessonId]) savedSlots[lessonId]={}; savedSlots[lessonId][idx]=vid; localStorage.setItem('bs_ai_slots', JSON.stringify(savedSlots)); renderDetail(); showToast('Video save වුණා!'); }
+function answerMcq(lessonId, idx, optIdx){ savedAnswers[`${lessonId}_${idx}`]=optIdx; localStorage.setItem('bs_ai_answers', JSON.stringify(savedAnswers)); updateScorePill(); renderDetail(); }
 
-function selectLesson(id) {
-  selectedLessonId = id;
-  renderLessons();
-  renderDetail();
+function renderDetail(){
+  const lesson=LESSONS.find(l=>l.id===selectedLessonId); if(!lesson) return;
+  const mcqs=getAllMcqs(lesson); let body='';
+  if(currentInnerTab==='notes') body=lesson.notes.map(n=>`<div class="note-box"><h3>${n.heading}</h3><ul>${n.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+  else if(currentInnerTab==='mcq') body=mcqs.map((m,i)=>{ const chosen=savedAnswers[`${lesson.id}_${i}`], done=chosen!==undefined; return `<div class="mcq-card"><div class="mcq-q">${i+1}. ${m.q} <span class="badge">${m.year||'AI'}</span></div>${m.options.map((o,oi)=>{ let cls='opt-btn'; if(done){ if(oi===m.answer) cls+=' correct'; else if(oi===chosen) cls+=' wrong'; } return `<button class="${cls}" onclick="answerMcq('${lesson.id}',${i},${oi})">${oi+1}) ${o}</button>`; }).join('')}<div class="mcq-exp" style="display:${done?'block':'none'}">💡 ${m.exp}</div></div>`; }).join('');
+  else body=lesson.videos.map((v,i)=>{ const vid=savedSlots[lesson.id]?.[i]||'', url=`https://www.youtube.com/results?search_query=${encodeURIComponent(v.query)}`; return `<div class="video-item"><div class="card-title"><span>🎬 ${v.title}</span><a class="btn btn-sm" href="${url}" target="_blank">YouTube Search</a></div><div class="video-row"><input id="slotInp_${i}" style="flex:1;margin:0;" placeholder="YouTube URL / ID..." /><button class="btn btn-sm btn-outline" onclick="saveSlot('${lesson.id}',${i})">Save & Embed</button></div>${vid?`<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`:''}</div>`; }).join('');
+  document.getElementById('detailPanel').innerHTML=`<div class="card-title"><span>${lesson.grade} ශ්‍රේණිය • ${lesson.title}</span><button class="btn btn-sm btn-outline" onclick="askAboutLesson('${lesson.title}')">🤖 AI ගෙන් අහන්න</button></div><div class="inner-tabs"><button class="inner-tab ${currentInnerTab==='notes'?'active':''}" onclick="currentInnerTab='notes';renderDetail()">📝 Short Notes</button><button class="inner-tab ${currentInnerTab==='mcq'?'active':''}" onclick="currentInnerTab='mcq';renderDetail()">❓ MCQs (${mcqs.length})</button><button class="inner-tab ${currentInnerTab==='videos'?'active':''}" onclick="currentInnerTab='videos';renderDetail()">🎬 Videos (${lesson.videos.length})</button></div>${body}`;
 }
 
-function extractYtId(val) {
-  if (!val) return '';
-  val = val.trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
-  const m = val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
-  return m ? m[1] : '';
-}
+function askAboutLesson(title){ switchTab('ai', document.querySelectorAll('.nav-item')[1]); quickPrompt(`A/L Business Studies "${title}" පාඩමේ වැදගත්ම කරුණු කියන්න.`); }
+function appendChat(role, text){ const box=document.getElementById('chatBox'), d=document.createElement('div'); d.className=`msg ${role}`; d.textContent=text; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+async function quickPrompt(q){ document.getElementById('aiInput').value=q; await sendAiChat(); }
+async function sendAiChat(){ const inp=document.getElementById('aiInput'), q=inp.value.trim(); if(!q) return; inp.value=''; appendChat('user', q); const btn=document.getElementById('sendAiBtn'); btn.disabled=true; const reply=await callGemini(`Answer in Sinhala for Sri Lankan A/L Business Studies student: ${q}`, `Offline Note: "${q}" සඳහා නිර්වචනය, වර්ගීකරණය, වාසි/අවාසි සහ උදාහරණයක් ලියන්න.`); appendChat('ai', reply); btn.disabled=false; }
 
-function saveSlot(lessonId, idx) {
-  const vid = extractYtId(document.getElementById(`slotInp_${idx}`).value);
-  if (!vid) return showToast('වලංගු YouTube link එකක් දමන්න.');
-  if (!savedSlots[lessonId]) savedSlots[lessonId] = {};
-  savedSlots[lessonId][idx] = vid;
-  localStorage.setItem('bs_ai_slots', JSON.stringify(savedSlots));
-  renderDetail();
-  showToast('Video save වුණා!');
-}
-
-function answerMcq(lessonId, idx, optIdx) {
-  savedAnswers[`${lessonId}_${idx}`] = optIdx;
-  localStorage.setItem('bs_ai_answers', JSON.stringify(savedAnswers));
-  updateScorePill();
-  renderDetail();
-}
-
-function renderDetail() {
-  const lesson = LESSONS.find(l => l.id === selectedLessonId);
-  if (!lesson) return;
-  const mcqs = getAllMcqs(lesson);
-  let body = '';
-
-  if (currentInnerTab === 'notes') {
-    body = lesson.notes.map(n => `<div class="note-box"><h3>${n.heading}</h3><ul>${n.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`).join('');
-  } else if (currentInnerTab === 'mcq') {
-    body = mcqs.map((m, i) => {
-      const chosen = savedAnswers[`${lesson.id}_${i}`];
-      const done = chosen !== undefined;
-      return `
-        <div class="mcq-card">
-          <div class="mcq-q">${i + 1}. ${m.q} <span class="badge">${m.year || 'AI'}</span></div>
-          ${m.options.map((o, oi) => {
-            let cls = 'opt-btn';
-            if (done) {
-              if (oi === m.answer) cls += ' correct';
-              else if (oi === chosen) cls += ' wrong';
-            }
-            return `<button class="${cls}" onclick="answerMcq('${lesson.id}',${i},${oi})">${oi + 1}) ${o}</button>`;
-          }).join('')}
-          <div class="mcq-exp" style="display:${done ? 'block' : 'none'}">💡 ${m.exp}</div>
-        </div>
-      `;
-    }).join('');
-  } else {
-    body = lesson.videos.map((v, i) => {
-      const vid = savedSlots[lesson.id]?.[i] || '';
-      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(v.query)}`;
-      return `
-        <div class="video-item">
-          <div class="card-title"><span>🎬 ${v.title}</span><a class="btn btn-sm" href="${url}" target="_blank">YouTube Search</a></div>
-          <div class="video-row">
-            <input id="slotInp_${i}" style="flex:1;margin:0;" placeholder="YouTube URL / ID paste කරන්න..." />
-            <button class="btn btn-sm btn-outline" onclick="saveSlot('${lesson.id}',${i})">Save & Embed</button>
-          </div>
-          ${vid ? `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>` : ''}
-        </div>
-      `;
-    }).join('');
+async function generateAiMcqForLesson(){
+  const lessonId=document.getElementById('aiMcqLesson').value, lesson=LESSONS.find(l=>l.id===lessonId), btn=document.getElementById('genMcqBtn');
+  btn.disabled=true;
+  let newMcq={year:'AI Generated',q:`${lesson.title} පාඩමට අනුව ව්‍යාපාරයක සාර්ථකත්වයට වඩාත්ම බලපාන්නේ කුමක්ද?`,options:['අහඹු තීරණ','සැලසුම්ගත කළමනාකරණය','ප්‍රචාරණය පමණක්','තොග රැස් කිරීම'],answer:1,exp:'සැලසුම්ගත කළමනාකරණය වැදගත්ය.'};
+  if(getApiKey()){
+    const raw=await callGemini(`Create 1 A/L Business Studies MCQ in Sinhala for "${lesson.title}". Return ONLY JSON: {"year":"AI","q":"...","options":["...","...","...","..."],"answer":0,"exp":"..."}`,'');
+    try{ newMcq=JSON.parse(raw.replace(/```json|```/g,'').trim()); }catch(_){}
   }
-
-  document.getElementById('detailPanel').innerHTML = `
-    <div class="card-title">
-      <span>${lesson.grade} ශ්‍රේණිය • ${lesson.title}</span>
-      <button class="btn btn-sm btn-outline" onclick="askAboutLesson('${lesson.title}')">🤖 AI ගෙන් අහන්න</button>
-    </div>
-    <div class="inner-tabs">
-      <button class="inner-tab ${currentInnerTab === 'notes' ? 'active' : ''}" onclick="currentInnerTab='notes';renderDetail()">📝 Short Notes</button>
-      <button class="inner-tab ${currentInnerTab === 'mcq' ? 'active' : ''}" onclick="currentInnerTab='mcq';renderDetail()">❓ MCQs (${mcqs.length})</button>
-      <button class="inner-tab ${currentInnerTab === 'videos' ? 'active' : ''}" onclick="currentInnerTab='videos';renderDetail()">🎬 Videos (${lesson.videos.length})</button>
-    </div>
-    ${body}
-  `;
-}
-
-function askAboutLesson(title) {
-  switchTab('ai', document.querySelectorAll('.nav-item')[1]);
-  quickPrompt(`A/L Business Studies "${title}" පාඩමේ වැදගත්ම කරුණු සහ විභාග ඉඟි කියන්න.`);
-}
-
-function appendChat(role, text) {
-  const box = document.getElementById('chatBox');
-  const d = document.createElement('div');
-  d.className = `msg ${role}`;
-  d.textContent = text;
-  box.appendChild(d);
-  box.scrollTop = box.scrollHeight;
-}
-
-async function quickPrompt(q) {
-  document.getElementById('aiInput').value = q;
-  await sendAiChat();
-}
-
-async function sendAiChat() {
-  const inp = document.getElementById('aiInput');
-  const q = inp.value.trim();
-  if (!q) return;
-  inp.value = '';
-  appendChat('user', q);
-  const btn = document.getElementById('sendAiBtn');
-  btn.disabled = true;
-  const fallback = `Offline Note: "${q}" සම්බන්ධයෙන් — A/L Business Studies වලදී නිර්වචනය, වර්ගීකරණය, වාසි/අවාසි සහ උදාහරණයක් ලිවීමෙන් පූර්ණ ලකුණු ගත හැක. (Live AI සඳහා ⚙️ API Key එක් කරන්න.)`;
-  const reply = await callGemini(`Answer in Sinhala for Sri Lankan A/L Business Studies student: ${q}`, fallback);
-  appendChat('ai', reply);
-  btn.disabled = false;
-}
-
-async function generateAiMcqForLesson() {
-  const lessonId = document.getElementById('aiMcqLesson').value;
-  const lesson = LESSONS.find(l => l.id === lessonId);
-  const btn = document.getElementById('genMcqBtn');
-  btn.disabled = true;
-  const fallbackObj = {
-    year: 'AI Generated',
-    q: `${lesson.title} පාඩමට අනුව ව්‍යාපාරයක සාර්ථකත්වයට වඩාත්ම බලපාන්නේ කුමක්ද?`,
-    options: ['අහඹු තීරණ', 'සැලසුම්ගත කළමනාකරණය', 'ප්‍රචාරණය පමණක්', 'තොග රැස් කිරීම'],
-    answer: 1,
-    exp: 'සැලසුම්ගත කළමනාකරණය මගින් සම්පත් නිසි ලෙස යොදාගත හැක.'
-  };
-  let newMcq = fallbackObj;
-  if (getApiKey()) {
-    const prompt = `Create 1 A/L Business Studies MCQ in Sinhala for "${lesson.title}". Return ONLY JSON: {"year":"AI","q":"...","options":["...","...","...","..."],"answer":0,"exp":"..."}`;
-    const raw = await callGemini(prompt, '');
-    try { newMcq = JSON.parse(raw.replace(/```json|```/g, '').trim()); } catch (_) {}
-  }
-  if (!customMcqs[lessonId]) customMcqs[lessonId] = [];
+  if(!customMcqs[lessonId]) customMcqs[lessonId]=[];
   customMcqs[lessonId].push(newMcq);
   localStorage.setItem('bs_ai_custom_mcqs', JSON.stringify(customMcqs));
-  selectedLessonId = lessonId;
-  currentInnerTab = 'mcq';
-  renderLessons();
-  renderDetail();
-  updateScorePill();
-  btn.disabled = false;
-  showToast('AI MCQ එකතු වුණා!');
+  selectedLessonId=lessonId; currentInnerTab='mcq'; renderLessons(); renderDetail(); updateScorePill(); btn.disabled=false; showToast('AI MCQ එකතු වුණා!');
 }
 
-async function generateAiEssay() {
-  const topic = document.getElementById('essayTopic').value.trim();
-  if (!topic) return showToast('මාතෘකාවක් ලියන්න.');
-  const btn = document.getElementById('genEssayBtn');
-  btn.disabled = true;
-  const fallback = `${topic}\n\nවර්තමාන ආර්ථික හා සමාජ පරිසරය තුළ මෙම මාතෘකාව ඉතා වැදගත් වේ. නිවැරදි සැලසුම්, නවෝත්පාදනය සහ සදාචාරාත්මක භාවිතය තුළින් දිගුකාලීන ප්‍රතිඵල ලබාගත හැක.`;
-  const text = await callGemini(`Write a concise Sinhala A/L Business Studies essay/note on: ${topic}`, fallback);
-  const out = document.getElementById('essayOutput');
-  out.textContent = text;
-  out.style.display = 'block';
-  document.getElementById('essayActions').style.display = 'flex';
-  btn.disabled = false;
+async function generateAiEssay(){
+  const topic=document.getElementById('essayTopic').value.trim(); if(!topic) return showToast('මාතෘකාවක් ලියන්න.');
+  const btn=document.getElementById('genEssayBtn'); btn.disabled=true;
+  const text=await callGemini(`Write a concise Sinhala A/L Business Studies essay/note on: ${topic}`, `${topic}\n\nවර්තමාන ආර්ථික හා සමාජ පරිසරය තුළ මෙම මාතෘකාව වැදගත් වේ.`);
+  const out=document.getElementById('essayOutput'); out.textContent=text; out.style.display='block'; document.getElementById('essayActions').style.display='flex'; btn.disabled=false;
 }
+function copyEssay(){ navigator.clipboard.writeText(document.getElementById('essayOutput').textContent); showToast('Copy කළා!'); }
+function shareEssay(){ const txt=document.getElementById('essayOutput').textContent; if(tg) tg.openTelegramLink(`https://t.me/share/url?url=&text=${encodeURIComponent(txt)}`); else copyEssay(); }
 
-function copyEssay() {
-  navigator.clipboard.writeText(document.getElementById('essayOutput').textContent);
-  showToast('Copy කළා!');
-}
-function shareEssay() {
-  const txt = document.getElementById('essayOutput').textContent;
-  if (tg) tg.openTelegramLink(`https://t.me/share/url?url=&text=${encodeURIComponent(txt)}`);
-  else copyEssay();
-}
-
-document.getElementById('aiMcqLesson').innerHTML = LESSONS.map(l => `<option value="${l.id}">${l.grade} ශ්‍රේණිය - ${l.title}</option>`).join('');
-updateApiBadge();
-updateScorePill();
-renderLessons();
-renderDetail();
+document.getElementById('aiMcqLesson').innerHTML=LESSONS.map(l=>`<option value="${l.id}">${l.grade} ශ්‍රේණිය - ${l.title}</option>`).join('');
+updateApiBadge(); updateScorePill(); renderLessons(); renderDetail();
 </script>
 </body>
 </html>
